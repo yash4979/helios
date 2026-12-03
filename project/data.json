@@ -1,0 +1,123 @@
+{
+  "company": {
+    "name": "HELIOS SOLUTIONS",
+    "contact_name": "RISHIL PATEL",
+    "phone": "+91 9998651061",
+    "tagline": "Residential • Commercial • Industrial Solar"
+  },
+  "proposal": {
+    "capacity": "2.18 kW",
+    "title": "RESIDENTIAL ROOFTOP SOLAR PV SYSTEM",
+    "programme": "Under the National Portal Rooftop Solar Programme",
+    "prepared_for": "",
+    "address": ""
+  },
+  "items": [
+    [
+      "1",
+      "Solar Panel",
+      "ADANI (545W), 25-year performance warranty",
+      "4 Panels"
+    ],
+    [
+      "2",
+      "Solar Pre-inverter / Conditioning Unit",
+      "Polycab",
+      "2200 W"
+    ],
+    [
+      "3",
+      "System Online Monitoring with Portal & Mobile App",
+      "Reputed, based on Wi-Fi",
+      "1 Set"
+    ],
+    [
+      "4",
+      "Module Structures",
+      "Hot Dip Galvanized 60x40 pipe 2mm / 40x40 pipe 2mm",
+      "As per Plant Capacity"
+    ],
+    [
+      "5",
+      "DC Distribution Box",
+      "DB with DC MCB – Havells & L&T make Surge protecting device – Surgear make",
+      "16 ADC, 600V SPD"
+    ],
+    [
+      "6",
+      "AC Distribution Box",
+      "DB with DC MCB – Havells & L&T make Surge protecting device – Surgear make",
+      "32 ADP"
+    ],
+    [
+      "7",
+      "Solar Grade DC Cables",
+      "Polycab, TUV Approved",
+      "4 sq.mm"
+    ],
+    [
+      "8",
+      "Solar Grade AC Cables",
+      "Polycab Copper Flexible Industrial Cable",
+      "2.5 sq.mm"
+    ],
+    [
+      "9",
+      "Cable Conduits",
+      "25mm WireGuard Rigid PVC, UV Protected",
+      "25mm LMS"
+    ],
+    [
+      "10",
+      "Lightning Arrestor",
+      "1.3 mtr copper coated, with earthing",
+      "16 sq.mm AL."
+    ],
+    [
+      "11",
+      "Solar Plant Earthing",
+      "Individual AC & DC earthing with 1mtr chemical electrode",
+      "2.5 sq.mm Ac."
+    ]
+  ],
+  "costs": [
+    [
+      "Solar Plant Capacity",
+      "2.18 kW"
+    ],
+    [
+      "Net System Cost",
+      "₹ 1,15,000"
+    ],
+    [
+      "Subsidy Amount",
+      "₹ 97,000",
+      "(credited to beneficiary account)"
+    ],
+    [
+      "Customer Landing Cost",
+      "₹ 18,000"
+    ],
+    [
+      "Total System Payable Cost (A + B)",
+      "₹ 1,15,000"
+    ]
+  ],
+  "warranty_terms": [
+    "5-year system warranty (wiring and accessories)",
+    "25-year performance warranty for solar panels",
+    "Execution period: 30 days from receipt of work order and initial advance",
+    "Transportation included",
+    "Solar net meter charges included"
+  ],
+  "additional_terms": [
+    "Rates applicable to single system only",
+    "Subsidy disbursed to beneficiary account after meter installation",
+    "Existing meter shifting charges extra, at actuals",
+    "ELCB required in all blocks (1x3 for 1m scope)"
+  ],
+  "footer": {
+    "signatory": "For HELIOS SOLUTIONS",
+    "designation": "Authorized Signatory"
+  }
+}

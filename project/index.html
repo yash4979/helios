@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A tailored rooftop solar proposal from Helios Solutions."
+    />
+    <meta name="theme-color" content="#f4f7f2" />
+    <title>HELIOS SOLUTIONS - Solar Proposal</title>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  </head>
+  <body>
+    <div class="toolbar">
+      <span class="toolbar-note"><span class="status-dot"></span> Your solar proposal</span>
+      <button id="downloadBtn" class="download-button" onclick="downloadProposalPDF()">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3" />
+        </svg>
+        <span id="downloadLabel">Download proposal PDF</span>
+      </button>
+    </div>
+
+    <main id="proposal">
+      <section class="proposal-page proposal-page-one" id="proposalPageOne" aria-label="Solar proposal cover">
+        <header class="header">
+          <a class="brand" href="#" aria-label="Helios Solutions home">
+            <span class="logo-wrap">
+              <img class="logo" src="helios-logo.png" alt="" />
+            </span>
+            <span class="brand-name company-name">HELIOS SOLUTIONS</span>
+          </a>
+          <div class="header-contact">
+            <span class="contact-label">YOUR SOLAR PARTNER</span>
+            <span class="contact company-contact"></span>
+          </div>
+        </header>
+
+        <section class="hero" aria-labelledby="proposalTitle">
+          <img
+            class="hero-image"
+            src="solar-cover.jpg"
+            alt="Solar panels beneath a clear, sunlit sky"
+            fetchpriority="high"
+          />
+          <div class="hero-shade"></div>
+          <div class="hero-content">
+            <span class="eyebrow"><span class="sun-mark">✳</span> POWERING A BRIGHTER TOMORROW</span>
+            <h1>
+              A smarter way<br />
+              to power your <span>home.</span>
+            </h1>
+            <p id="programme"></p>
+            <div class="hero-capacity">
+              <span class="capacity-icon" aria-hidden="true">☀</span>
+              <span><strong id="capacity"></strong><small>Proposed solar system</small></span>
+            </div>
+          </div>
+          <div class="hero-caption">
+            <span class="caption-line"></span>
+            <span id="proposalTitle"></span>
+          </div>
+        </section>
+
+        <section class="customer-panel" aria-label="Customer details">
+          <div class="customer-intro">
+            <span class="section-kicker">PREPARED ESPECIALLY FOR</span>
+            <h2>Your solar journey<br />starts here.</h2>
+          </div>
+          <div class="customer-fields">
+            <label class="field">
+              <span>Customer name</span>
+              <input id="preparedFor" aria-label="Customer name" placeholder="Enter customer name" />
+            </label>
+            <label class="field">
+              <span>Installation address</span>
+              <input id="address" aria-label="Installation address" placeholder="Enter installation address" />
+            </label>
+          </div>
+          <div class="customer-stamp" aria-hidden="true">
+            <span>MADE FOR</span>
+            <strong>YOU</strong>
+            <span>WITH SUNSHINE</span>
+          </div>
+        </section>
+
+        <footer class="footer proposal-footer">
+          <div class="footer-top">
+            <div class="footer-brand">
+              <span class="footer-logo-wrap"><img src="helios-logo.png" alt="" /></span>
+              <div><strong class="footer-company">HELIOS SOLUTIONS</strong><span class="footer-tagline"></span></div>
+            </div>
+            <div class="footer-contact">
+              <span class="footer-label">LET’S MAKE THE SWITCH</span>
+              <strong class="footer-contact-details"></strong>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <span>Thank you for considering a brighter, cleaner future with us.</span>
+            <span class="sign"><strong class="signatory"></strong><small class="designation"></small></span>
+          </div>
+        </footer>
+      </section>
+
+      <section class="proposal-page proposal-page-two" id="proposalPageTwo" aria-label="Components, pricing, warranty and proposal sign-off">
+        <header class="header">
+          <a class="brand" href="#" aria-label="Helios Solutions home">
+            <span class="logo-wrap">
+              <img class="logo" src="helios-logo.png" alt="" />
+            </span>
+            <span class="brand-name company-name">HELIOS SOLUTIONS</span>
+          </a>
+          <div class="header-contact">
+            <span class="contact-label">YOUR SOLAR PARTNER</span>
+            <span class="contact company-contact"></span>
+          </div>
+        </header>
+
+        <section class="section equipment-section">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">BUILT FOR PERFORMANCE</span>
+              <h2>What’s included</h2>
+            </div>
+            <p>Quality components, thoughtfully selected<br />for dependable energy every day.</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">Component</th>
+                  <th scope="col">Make &amp; specification</th>
+                  <th scope="col">Quantity</th>
+                </tr>
+              </thead>
+              <tbody id="items"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section investment-section">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">CLEAR, UPFRONT PRICING</span>
+              <h2>Your investment</h2>
+            </div>
+            <p>A transparent breakdown, with<br />no surprises along the way.</p>
+          </div>
+          <div class="investment-card">
+            <div class="investment-aside">
+              <span class="investment-sun" aria-hidden="true">☼</span>
+              <span class="investment-label">YOUR CLEAN<br />ENERGY PLAN</span>
+              <span class="investment-caption">A lasting investment<br />in a brighter future.</span>
+            </div>
+            <div class="costs" id="costs"></div>
+          </div>
+        </section>
+
+        <section class="section terms-section">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">PEACE OF MIND, BUILT IN</span>
+              <h2>Good to know</h2>
+            </div>
+            <p>We’re here to make going solar<br />simple from day one.</p>
+          </div>
+          <div class="terms-grid">
+            <article class="term-card">
+              <div class="term-heading">
+                <span class="term-icon warranty-icon" aria-hidden="true">✓</span>
+                <div><span class="term-overline">COVERAGE &amp; CARE</span><h3>Warranty &amp; terms</h3></div>
+              </div>
+              <ul id="warranty"></ul>
+            </article>
+            <article class="term-card">
+              <div class="term-heading">
+                <span class="term-icon details-icon" aria-hidden="true">i</span>
+                <div><span class="term-overline">THE FINER DETAILS</span><h3>Additional terms</h3></div>
+              </div>
+              <ul id="additional"></ul>
+            </article>
+          </div>
+        </section>
+
+        <footer class="footer">
+          <div class="footer-top">
+            <div class="footer-brand">
+              <span class="footer-logo-wrap"><img src="helios-logo.png" alt="" /></span>
+              <div><strong class="footer-company">HELIOS SOLUTIONS</strong><span class="footer-tagline"></span></div>
+            </div>
+            <div class="footer-contact">
+              <span class="footer-label">LET’S MAKE THE SWITCH</span>
+              <strong class="footer-contact-details"></strong>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <span>Thank you for considering a brighter, cleaner future with us.</span>
+            <span class="sign"><strong class="signatory"></strong><small class="designation"></small></span>
+          </div>
+        </footer>
+      </section>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
