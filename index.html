@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HELIOS SOLUTIONS - Solar Proposal</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  </head>
+  <body>
+    <div class="toolbar">
+      <button id="downloadBtn" onclick="downloadProposal()">
+        ⬇ Download Proposal (PNG)
+      </button>
+    </div>
+    <main id="proposal">
+      <header class="header">
+        <div class="brand">
+          <img
+            class="logo"
+            src="helios-logo.png"
+            alt="Helios Solutions logo"
+          />
+          <div class="brand-name" id="companyName">
+            HELIOS<small>SOLUTIONS</small>
+          </div>
+        </div>
+        <div class="contact" id="contact"></div>
+      </header>
+      <div class="hero-title">
+        PROPOSAL FOR <strong id="capacity"></strong><br /><span
+          id="proposalTitle"
+        ></span>
+      </div>
+      <div class="programme" id="programme"></div>
+      <div class="customer">
+        <label
+          >Prepared for:
+          <input
+            id="preparedFor"
+            aria-label="Prepared for"
+            placeholder="Customer name"
+        /></label>
+        <label
+          >Address:
+          <input
+            id="address"
+            aria-label="Address"
+            placeholder="Customer address"
+        /></label>
+      </div>
+      <div class="roof">
+        <img src="image.png" alt="Residential rooftop solar panels" />
+      </div>
+      <section class="section">
+        <table>
+          <thead>
+            <tr>
+              <th>Sr. No.</th>
+              <th>Description</th>
+              <th>Make / Specification</th>
+              <th>Quantity</th>
+            </tr>
+          </thead>
+          <tbody id="items"></tbody>
+        </table>
+      </section>
+      <section class="section"><div class="costs" id="costs"></div></section>
+      <section class="section terms-grid">
+        <div class="term-card">
+          <h3>✓ WARRANTY &amp; TERMS</h3>
+          <ul id="warranty"></ul>
+        </div>
+        <div class="term-card">
+          <h3>▤ ADDITIONAL TERMS</h3>
+          <ul id="additional"></ul>
+        </div>
+      </section>
+      <footer class="footer">
+        <div class="footer-main">
+          <strong>HELIOS SOLUTIONS</strong> &nbsp;|&nbsp;
+          <span id="footerTagline"></span><br />☎ &nbsp;<span
+            id="footerContact"
+          ></span>
+        </div>
+        <div class="sign">
+          <span id="signatory"></span><small id="designation"></small>
+        </div>
+      </footer>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
