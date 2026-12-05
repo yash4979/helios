@@ -20,6 +20,7 @@ async function loadProposal() {
     );
   const d = await res.json();
   configureProposal(d);
+  configureWorkbookDialog();
   document.title = `${d.company.name} - Solar Proposal`;
   document.getElementById("companyName").textContent = d.company.name;
   configureSalesContact();
@@ -56,6 +57,129 @@ function configureSalesContact() {
 
   salesContact.addEventListener("change", updateContact);
   updateContact();
+}
+function configureWorkbookDialog() {
+  const dialog = document.getElementById("workbookDialog");
+  const openButton = document.getElementById("workbookOpen");
+  const closeButton = document.getElementById("workbookClose");
+  const fileInput = document.getElementById("workbookFile");
+  const status = document.getElementById("workbookStatus");
+  const tabs = document.getElementById("workbookTabs");
+  const sheet = document.getElementById("workbookSheet");
+  let workbook;
+
+  const showSheet = (sheetName, index) => {
+    const worksheet = workbook.Sheets[sheetName];
+    const rows = XLSX.utils.sheet_to_json(worksheet, {
+      header: 1,
+      defval: "",
+      raw: false,
+      blankrows: false,
+    });
+    const columnCount = rows.reduce(
+      (count, row) => Math.max(count, row.length),
+      0,
+    );
+    tabs.querySelectorAll("[role='tab']").forEach((tab, tabIndex) => {
+      const selected = tabIndex === index;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+    });
+    sheet.setAttribute("aria-labelledby", `workbook-tab-${index}`);
+    sheet.innerHTML = `
+      <div class="workbook-sheet-heading">
+        <div><h3>${escapeHTML(sheetName)}</h3></div>
+        <span>${rows.length} rows · ${columnCount} columns</span>
+      </div>
+      <div class="workbook-table-wrap">
+        ${rows.length ? `<table><tbody>${rows.map((row) => `<tr>${Array.from({ length: columnCount }, (_, column) => `<td>${row[column] === "" || row[column] == null ? "&nbsp;" : escapeHTML(row[column])}</td>`).join("")}</tr>`).join("")}</tbody></table>` : "<p>This worksheet is empty.</p>"}
+      </div>`;
+  };
+
+  const activateTab = (index) => {
+    const sheetName = workbook.SheetNames[index];
+    showSheet(sheetName, index);
+  };
+
+  fileInput.addEventListener("change", async () => {
+    const file = fileInput.files[0];
+    if (!file) return;
+    status.textContent = "Reading workbook…";
+    status.hidden = false;
+    tabs.hidden = true;
+    sheet.hidden = true;
+    try {
+      if (!window.XLSX)
+        throw new Error(
+          "The Excel reader did not load. Check your internet connection and try again.",
+        );
+      workbook = XLSX.read(await file.arrayBuffer(), {
+        type: "array",
+        cellDates: true,
+      });
+      if (!workbook.SheetNames.length)
+        throw new Error("No worksheets were found in this workbook.");
+      document.getElementById("workbookTitle").textContent = file.name;
+      tabs.innerHTML = workbook.SheetNames.map(
+        (sheetName, index) =>
+          `<button id="workbook-tab-${index}" class="workbook-tab" type="button" role="tab" aria-controls="workbookSheet" aria-selected="false" tabindex="-1" data-workbook-tab="${index}">${escapeHTML(sheetName)}</button>`,
+      ).join("");
+      tabs.hidden = false;
+      sheet.hidden = false;
+      status.hidden = true;
+      activateTab(0);
+    } catch (error) {
+      status.textContent =
+        error instanceof Error
+          ? error.message
+          : "Could not read this workbook.";
+      tabs.hidden = true;
+      sheet.hidden = true;
+    } finally {
+      fileInput.value = "";
+    }
+  });
+
+  tabs.addEventListener("click", (event) => {
+    const tab = event.target.closest("[data-workbook-tab]");
+    if (tab) activateTab(Number(tab.dataset.workbookTab));
+  });
+  tabs.addEventListener("keydown", (event) => {
+    const tab = event.target.closest("[data-workbook-tab]");
+    if (!tab) return;
+    const currentIndex = Number(tab.dataset.workbookTab);
+    let nextIndex;
+    if (event.key === "ArrowRight")
+      nextIndex = (currentIndex + 1) % workbook.SheetNames.length;
+    else if (event.key === "ArrowLeft")
+      nextIndex =
+        (currentIndex - 1 + workbook.SheetNames.length) %
+        workbook.SheetNames.length;
+    else if (event.key === "Home") nextIndex = 0;
+    else if (event.key === "End") nextIndex = workbook.SheetNames.length - 1;
+    else return;
+    event.preventDefault();
+    const nextTab = tabs.querySelector(`[data-workbook-tab="${nextIndex}"]`);
+    nextTab.focus();
+    activateTab(nextIndex);
+  });
+  openButton.addEventListener("click", () => {
+    dialog.showModal();
+  });
+  closeButton.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    dialog.close();
+  });
+  dialog.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      dialog.close();
+    }
+  });
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
 }
 function configureProposal(d) {
   const panelSelection = document.getElementById("panelSelection");

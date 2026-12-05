@@ -25,6 +25,11 @@ body {
   justify-content: flex-end;
   gap: 10px;
 }
+.toolbar .secondary-button {
+  background: #fff;
+  border: 1px solid #b8c9d8;
+  box-shadow: none;
+}
 button {
   border: 0;
   border-radius: 999px;
@@ -43,6 +48,140 @@ button:hover {
 button:disabled {
   opacity: 0.6;
   cursor: wait;
+}
+.workbook-dialog {
+  width: min(1180px, calc(100vw - 24px));
+  max-width: none;
+  min-height: min(70vh, 680px);
+  max-height: min(94vh, 1080px);
+  padding: 0;
+  border: 1px solid #b9c9d8;
+  border-radius: 12px;
+  color: var(--ink);
+  box-shadow: 0 24px 80px #061d3b55;
+}
+.workbook-dialog::backdrop {
+  background: #07182dcc;
+  backdrop-filter: blur(3px);
+}
+.workbook-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 28px;
+  background: #14514a;
+  color: #fff;
+}
+.workbook-dialog-header .config-kicker {
+  color: #bcebd0;
+}
+.workbook-dialog-header h2 {
+  margin: 4px 0 0;
+  color: #fff;
+  font-size: 22px;
+}
+.workbook-upload {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 24px;
+  border-bottom: 1px solid #d6e1eb;
+  color: var(--deep);
+  font-size: 13px;
+  font-weight: 800;
+}
+.workbook-upload input {
+  max-width: 100%;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 500;
+}
+.workbook-status {
+  margin: 0;
+  padding: 28px 24px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.dialog-close {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  background: #edf3f8;
+  color: var(--deep);
+  box-shadow: none;
+  font-size: 25px;
+  line-height: 1;
+}
+.workbook-tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 12px 20px 0;
+  border-bottom: 1px solid #b9c9d8;
+  background: #f3f7fa;
+}
+.workbook-tabs[hidden],
+.workbook-sheet[hidden] {
+  display: none;
+}
+.workbook-tab {
+  flex: 0 0 auto;
+  padding: 11px 14px;
+  border-radius: 5px 5px 0 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  box-shadow: none;
+  font-size: 13px;
+}
+.workbook-tab:hover {
+  transform: none;
+  background: #e8f0f6;
+}
+.workbook-tab[aria-selected="true"] {
+  border-bottom-color: #26734d;
+  background: #fff;
+  color: var(--deep);
+}
+.workbook-sheet {
+  padding: 20px 24px 24px;
+  outline: none;
+}
+.workbook-sheet-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.workbook-sheet-heading h3 {
+  margin: 0 0 4px;
+  color: var(--deep);
+  font-size: 18px;
+}
+.workbook-sheet-heading > span {
+  flex: none;
+}
+.workbook-table-wrap {
+  max-height: 68vh;
+  overflow: auto;
+  border-radius: 8px;
+}
+.workbook-table-wrap table {
+  border-radius: 8px;
+}
+.workbook-table-wrap tbody tr:first-child td {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #14514a;
+  color: #fff;
+  font-weight: 800;
+  border-color: #34736a;
 }
 .config-panel {
   width: min(100%, 1000px);
@@ -386,6 +525,48 @@ th:last-child {
 @media (max-width: 650px) {
   body {
     padding: 10px 5px;
+  }
+  .toolbar {
+    justify-content: stretch;
+  }
+  .toolbar button {
+    flex: 1;
+    padding: 11px 10px;
+    font-size: 13px;
+  }
+  .workbook-dialog-header {
+    padding: 16px;
+  }
+  .workbook-dialog {
+    min-height: min(78vh, 720px);
+  }
+  .workbook-upload {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 12px 16px;
+  }
+  .workbook-status {
+    padding: 22px 16px;
+  }
+  .workbook-dialog-header h2 {
+    font-size: 19px;
+  }
+  .workbook-tabs {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+  .workbook-tab {
+    padding: 10px;
+  }
+  .workbook-sheet {
+    padding: 16px 12px;
+  }
+  .workbook-sheet-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .workbook-table-wrap table {
+    min-width: 620px;
   }
   .config-panel {
     padding: 17px 13px;
