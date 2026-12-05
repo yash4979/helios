@@ -44,6 +44,91 @@ button:disabled {
   opacity: 0.6;
   cursor: wait;
 }
+.config-panel {
+  width: min(100%, 1000px);
+  margin: 0 auto 18px;
+  padding: 22px 26px;
+  background: #fff;
+  border: 1px solid #c9d8e6;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px #17375a12;
+}
+.config-heading,
+.quality-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+}
+.config-kicker {
+  color: #26734d;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+}
+.config-heading h1 {
+  margin: 4px 0 0;
+  color: var(--deep);
+  font-size: 23px;
+}
+.config-heading p,
+.quality-heading span {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.panel-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(130px, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+.sales-contact-field {
+  max-width: 360px;
+  margin-top: 14px;
+}
+.quality-heading {
+  align-items: baseline;
+  margin: 22px 0 12px;
+  padding-top: 17px;
+  border-top: 1px solid #e0e8ef;
+}
+.quality-heading h2 {
+  margin: 0;
+  color: var(--deep);
+  font-size: 16px;
+}
+.quantity-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.config-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+}
+.config-field input,
+.config-field select {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 8px 10px;
+  border: 1px solid #b8c9d8;
+  border-radius: 5px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+}
+.config-field input:focus,
+.config-field select:focus {
+  outline: 2px solid #26734d;
+  outline-offset: 1px;
+}
 #proposal {
   width: min(100%, 1000px);
   margin: auto;
@@ -254,7 +339,7 @@ th:last-child {
   line-height: 1.3;
 }
 .term-card li:before {
-  content: '✓';
+  content: "✓";
   position: absolute;
   left: 0;
   top: 0;
@@ -301,6 +386,25 @@ th:last-child {
 @media (max-width: 650px) {
   body {
     padding: 10px 5px;
+  }
+  .config-panel {
+    padding: 17px 13px;
+  }
+  .config-heading,
+  .quality-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .config-heading h1 {
+    font-size: 20px;
+  }
+  .panel-fields,
+  .quantity-fields {
+    grid-template-columns: 1fr;
+  }
+  .quality-heading {
+    margin-top: 18px;
   }
   .header {
     padding: 18px 14px;

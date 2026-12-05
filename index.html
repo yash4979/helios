@@ -13,14 +13,70 @@
         ⬇ Download Proposal (PNG)
       </button>
     </div>
+    <section class="config-panel" aria-labelledby="configTitle">
+      <div class="config-heading">
+        <div>
+          <span class="config-kicker">PROPOSAL CONFIGURATION</span>
+          <h1 id="configTitle">Choose your solar system</h1>
+        </div>
+        <p>
+          Choose a listed panel option, set quantities, and enter the applicable
+          rate and subsidy.
+        </p>
+      </div>
+      <div class="panel-fields">
+        <label class="config-field">
+          <span>Solar panel make and wattage</span>
+          <select
+            id="panelSelection"
+            aria-label="Solar panel make and wattage"
+          ></select>
+        </label>
+        <label class="config-field">
+          <span>Number of panels</span>
+          <input
+            id="panelCount"
+            type="number"
+            min="1"
+            step="1"
+            inputmode="numeric"
+          />
+        </label>
+        <label class="config-field">
+          <span>Net System Cost (₹)</span>
+          <input
+            id="netSystemCost"
+            type="number"
+            min="0"
+            step="1"
+            inputmode="numeric"
+          />
+        </label>
+        <label class="config-field">
+          <span>Subsidy amount (₹)</span>
+          <input
+            id="subsidyAmount"
+            type="number"
+            min="0"
+            step="1"
+            inputmode="numeric"
+          />
+        </label>
+      </div>
+      <label class="config-field sales-contact-field">
+        <span>Sales contact</span>
+        <select id="salesContact" aria-label="Sales contact"></select>
+      </label>
+      <div class="quality-heading">
+        <h2>Component quantities</h2>
+        <span>Make and specification stay as listed in the proposal.</span>
+      </div>
+      <div class="quantity-fields" id="quantityFields"></div>
+    </section>
     <main id="proposal">
       <header class="header">
         <div class="brand">
-          <img
-            class="logo"
-            src="helios-logo.png"
-            alt="Helios Solutions logo"
-          />
+          <img class="logo" src="helios-logo.png" alt="Helios Solutions logo" />
           <div class="brand-name" id="companyName">
             HELIOS<small>SOLUTIONS</small>
           </div>
